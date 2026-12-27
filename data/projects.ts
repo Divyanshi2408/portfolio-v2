@@ -1,0 +1,44 @@
+export type Project = {
+  title: string; short: string; company: string; description: string;
+  stack: string[]; features: string[];
+  image?: string; live?: string; github?: string; // add real ones only, e.g. image: "/images/catmock.png"
+};
+const s = (v: string) => v.split(", ");
+const next = "Next.js, React.js, TypeScript";
+const pm = "Pingmedia Tech Solutions";
+
+export const featured: Project[] = [
+  { short: "CATMock", title: "CATMock: MBA entrance exam preparation", company: pm,
+    description: "A full-scale examination preparation platform for CAT, NMAT, and SNAP with 20,000+ registered students.",
+    stack: s(`${next}, Node.js, Express.js, MySQL, PostgreSQL, Sequelize, Drizzle ORM, Redis, Redux Toolkit, AWS S3, Cashfree`),
+    features: ["Mock examinations and previous-year questions", "Section-wise timers and locked section navigation", "Adaptive question serving", "Bookmarking and result analytics", "Percentile estimation and college predictor", "Redis caching", "JWT authentication and single sign-on", "OTP verification and rate limiting"] },
+  { short: "CRM + LMS", title: "Education CRM and Learning Management System", company: pm,
+    description: "A multi-branch education management platform combining CRM, admissions, enrollment, and LMS functionality.",
+    stack: s(`${next}, PostgreSQL, Drizzle ORM, NextAuth, TanStack Query, AWS S3, Pusher, Sentry`),
+    features: ["Lead and admission management", "Role-based access control for six user roles", "Branch-level data scoping", "Batch-based learning management", "Timed scholarship examinations", "AI trainer and quiz generator", "Leaderboards, certificates, and notifications", "Attendance management"] },
+  { short: "Dua Care", title: "Dua Care: healthcare CRM and resident management", company: pm,
+    description: "A healthcare management platform for care homes, covering resident admissions and operational workflows.",
+    stack: s(`${next}, PostgreSQL, Drizzle ORM, NextAuth, Razorpay, AWS S3, Zod`),
+    features: ["Resident admission and discharge lifecycle", "KYC and room allocation", "Payment integration and recurring billing", "Resident medical evaluations", "Medication, vitals, and diet plans", "Pharmacy and staff management", "Digital consent and audit logs"] },
+  { short: "BCW", title: "BCW: online writing practice and evaluation", company: pm,
+    description: "An answer-writing and evaluation platform serving 1,000+ students.",
+    stack: s(`${next}, PostgreSQL, Drizzle ORM, NextAuth, AWS S3, Nodemailer, Zod`),
+    features: ["Daily questions and course enrollment", "Handwritten answer PDF uploads", "Evaluator assignment workflows", "Reviewer verification", "Streak tracking and evaluator dashboards", "Secure file handling and role-based permissions"] },
+  { short: "Agrit", title: "Agrit: agriculture and farmer community", company: pm,
+    description: "An agriculture platform connecting farmers and traders through marketplace and community features.",
+    stack: s(`${next}, TanStack Query, NextAuth, Axios, Tailwind CSS, Recharts`),
+    features: ["Super admin, manager, and vendor panels", "Farmer and crop management", "B2B marketplace", "Community posts in English and Hindi", "MIS dashboards", "Excel export", "Secure authentication and file uploads"] },
+];
+
+export const other: Project[] = [
+  { short: "BSP", title: "BSP Consult website revamp", company: pm,
+    description: "Redesigned the website with reusable responsive components, improving layout consistency and mobile experience.",
+    stack: s("React.js, JavaScript, Tailwind CSS"), features: [] },
+  { short: "TLDP", title: "The Live Design Project", company: "OMR India Outsource",
+    description: "An interior design platform with automated publishing and website-to-Monday.com synchronization.",
+    stack: s("PHP, WordPress, JavaScript, Monday.com API, Webhooks"),
+    features: ["Two-way Monday.com synchronization", "Webhook-based integrations", "Client-timezone publishing", "Payment-triggered reminders"] },
+  { short: "LMS", title: "Learning management system and real estate website", company: "Ninepages Techsolutions",
+    description: "Built an LMS with course management and enrollment workflows, alongside a real estate platform with property listings, search, and enquiry functionality.",
+    stack: s("React.js, Node.js, Express.js, MongoDB"), features: [] },
+];

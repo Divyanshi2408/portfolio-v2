@@ -1,0 +1,29 @@
+"use client";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+
+const links = ["Home", "About", "Experience", "Projects", "Skills", "Contact"];
+export function Navbar({ resume }: { resume: { href: string; download: boolean } }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <header className={`sticky top-0 z-20 border-b transition-colors ${scrolled || open ? "border-line bg-paper/90 backdrop-blur" : "border-transparent"}`}>
+      <nav aria-label="Main" className="wrap flex h-16 items-center justify-between">
+        <a href="#home" className="font-semibold tracking-tight">Divyanshi Pal</a>
+        <div className="flex items-center gap-7">
+          <ul id="menu" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-16 flex-col gap-4 border-b border-line bg-paper p-5 text-sm md:static md:flex md:flex-row md:gap-7 md:border-0 md:bg-transparent md:p-0`}>
+            {links.map((l) => <li key={l}><a className="text-muted hover:text-ink" href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)}>{l}</a></li>)}
+          </ul>
+          <a className="btn !py-1.5 hover:bg-ink hover:text-paper" href={resume.href} download={resume.download || undefined}>Resume</a>
+          <button className="p-1 md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} aria-controls="menu">{open ? <X /> : <Menu />}</button>
+        </div>
+      </nav>
+    </header>
+  );
+}
