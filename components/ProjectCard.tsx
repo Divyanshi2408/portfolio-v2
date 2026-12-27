@@ -6,7 +6,7 @@ export function ProjectCard({ p, lead = false, compact = false }: { p: Project; 
   return (
     <article className={`group ${lead ? "md:col-span-2" : ""} ${compact ? "border-t border-line py-7" : ""}`}>
       {!compact && (
-        <div className={`relative mb-6 grid place-items-center overflow-hidden rounded-lg border border-line bg-[#f0f0ec] transition-colors group-hover:border-accent ${lead ? "aspect-[16/8]" : "aspect-[16/10]"}`}>
+        <div className={`relative mb-6 grid place-items-center overflow-hidden rounded-lg border border-line bg-surface transition-colors group-hover:border-accent ${lead ? "aspect-[16/8]" : "aspect-[16/10]"}`}>
           {p.image ? <Image src={p.image} alt={`${p.short} screenshot`} fill sizes="(min-width: 768px) 860px, 100vw" className="object-cover object-top" />
             : <span aria-hidden className={`font-semibold tracking-tighter text-ink/80 ${lead ? "text-6xl md:text-8xl" : "text-4xl"}`}>{p.short}</span>}
         </div>
