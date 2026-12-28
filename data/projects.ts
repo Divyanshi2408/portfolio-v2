@@ -8,7 +8,7 @@ const next = "Next.js, React.js, TypeScript";
 
 export const featured: Project[] = [
   { short: "CATMock", image: "/images/catmock.png",title: "CATMock: MBA entrance exam preparation",
-    description: "A full-scale examination preparation platform for CAT, NMAT, and SNAP with 20,000+ registered students.",
+    description: "A full-scale examination preparation platform for CAT, NMAT, and SNAP with 25,000+ registered students.",
     points: ["Timed mock exams with section locking and adaptive question serving", "Result analytics, percentile estimation and a college predictor", "Redis caching, single sign-on, OTP verification and rate limiting"],
     stack: s(`${next}, Node.js, Express.js, MySQL, PostgreSQL, Sequelize, Drizzle ORM, Redis, Redux Toolkit, AWS S3, Cashfree`),
     features: ["Mock examinations and previous-year questions", "Section-wise timers and locked section navigation", "Adaptive question serving", "Bookmarking and result analytics", "Percentile estimation and college predictor", "Redis caching", "JWT authentication and single sign-on", "OTP verification and rate limiting"] },

@@ -16,10 +16,10 @@ export function Hero() {
         <div>
           <p className="mb-4 font-medium text-accent">Divyanshi Pal, Full Stack Developer</p>
           <h1 className="text-[clamp(2.5rem,5.5vw,4.25rem)] font-bold leading-[1.05] tracking-[-0.04em] text-balance">I build web apps that real users depend on.</h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-muted">2+ years shipping production applications with Next.js, React, Node.js and TypeScript, including an exam platform with 20,000+ registered students.</p>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-muted">2+ years shipping production applications with Next.js, React, Node.js and TypeScript, including an exam platform with 25,000+ registered students.</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#projects" className="btn !border-accent bg-accent text-paper hover:!border-ink hover:bg-ink">View my projects<ArrowRight className="size-4" /></a>
-            <a href={resumeLink.href} download={resumeLink.download || undefined} className="btn hover:bg-ink hover:text-paper"><Download className="size-4" />{resumeLink.download ? "Download resume" : "Request resume"}</a>
+<a href={resumeLink.href} target="_blank" rel="noreferrer" className="btn hover:bg-ink hover:text-paper"><Download className="size-4" />{resumeLink.download ? "View resume" : "Request resume"}</a>
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <Social />

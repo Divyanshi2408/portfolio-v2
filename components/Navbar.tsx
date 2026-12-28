@@ -22,7 +22,7 @@ export function Navbar({ resume }: { resume: { href: string; download: boolean }
             {links.map((l) => <li key={l}><a className="border-b-2 border-transparent pb-1 text-muted hover:border-accent hover:text-accent" href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)}>{l}</a></li>)}
           </ul>
           <ThemeToggle />
-          <a className="btn !border-accent/40 bg-accent/10 !py-1.5 hover:bg-accent hover:text-paper" href={resume.href} download={resume.download || undefined}>Resume</a>
+          <a className="btn !border-accent/40 bg-accent/10 !py-1.5 hover:bg-accent hover:text-paper" href={resume.href} target="_blank" rel="noreferrer">Resume</a>
           <button className="p-1 md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} aria-controls="menu">{open ? <X /> : <Menu />}</button>
         </div>
       </nav>
