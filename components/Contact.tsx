@@ -36,8 +36,8 @@ export function Contact() {
   }
   return (
     <Section id="contact" title="Contact">
-      <h3 className="text-4xl font-semibold tracking-tight text-balance md:text-5xl">Have a project in mind? Let’s talk.</h3>
-      <p className="mt-4 max-w-xl leading-7 text-muted">I’m always interested in connecting with developers, teams, and people building meaningful products.</p>
+      <h3 className="text-4xl font-semibold tracking-tight text-balance md:text-5xl">Hiring a Full Stack Developer? Let’s talk.</h3>
+      <p className="mt-4 max-w-xl leading-7 text-muted">Send me a message about the role and your team. You can also reach me by email or phone.</p>
       <p className="mt-6 flex flex-col gap-1"><a className="link text-lg break-all" href={`mailto:${site.email}`}>{site.email}</a><a className="link" href={`tel:${site.phone.replace(/ /g, "")}`}>{site.phone}</a></p>
       <div className="mt-3 -ml-2"><Social /></div>
       <form onSubmit={send} className="mt-10 max-w-xl space-y-4 rounded-xl border border-line p-5 text-sm md:p-6">

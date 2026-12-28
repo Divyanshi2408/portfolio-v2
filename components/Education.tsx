@@ -1,5 +1,5 @@
 import { Section } from "./Section";
-const certs = ["Microsoft Certified: Azure Fundamentals (AZ-900)", "Oracle Cloud Infrastructure Certification", "Hacktoberfest 2023: 4+ pull requests", "GirlScript Summer of Code: open-source contributions"];
+const certs = ["Microsoft Certified: Azure Fundamentals (AZ-900)", "Oracle Cloud Infrastructure Certification", "GirlScript Summer of Code: open-source contributions"];
 export const Education = () => (
   <Section id="education" title="Education and certifications">
     <h3 className="text-xl font-medium">B.Tech in Computer Science and Engineering</h3>

@@ -16,9 +16,17 @@ export function ProjectCard({ p, flip = false }: { p: Project; flip?: boolean })
       <div>
         <h3 className="text-2xl font-bold tracking-tight">{p.title}</h3>
         <p className="mt-3 leading-7 text-muted">{p.description}</p>
+        {p.role && <p className="mt-4 leading-7"><strong>My role:</strong> {p.role}</p>}
         <ul className="mt-5 space-y-2 border-l-2 border-accent pl-4 text-sm leading-6">
           {(p.points ?? p.features).map((x) => <li key={x}>{x}</li>)}
         </ul>
+        {p.points && p.features.length > 0 && (
+          <details className="mt-4 text-sm leading-6">
+            <summary className="cursor-pointer font-medium">All features</summary>
+            <ul className="mt-2 list-disc pl-5 text-muted">{p.features.map((x) => <li key={x}>{x}</li>)}</ul>
+          </details>
+        )}
+        {p.note && <p className="mt-4 text-sm text-muted">{p.note}</p>}
         <p className="mt-5 text-sm leading-6 text-accent">{p.stack.join(", ")}</p>
         <div className="mt-5 flex flex-wrap gap-3">
           {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="btn bg-ink text-paper hover:bg-accent">Visit live site<ArrowUpRight className="size-4" /></a>}

@@ -1,6 +1,8 @@
 export type Project = {
   title: string; short: string; description: string; points?: string[];
   stack: string[]; features: string[];
+  role?: string; // what YOU built, e.g. "Built the payment and exam modules". Hidden while empty.
+  note?: string; // e.g. "Client project, code is private". Hidden while empty.
   image?: string; live?: string; github?: string; // add real ones only, e.g. image: "/images/catmock.png"
 };
 const s = (v: string) => v.split(", ");
@@ -42,7 +44,10 @@ export const other: Project[] = [
     description: "An interior design platform with automated publishing and website-to-Monday.com synchronization.",
     stack: s("PHP, WordPress, JavaScript, Monday.com API, Webhooks"),
     features: ["Two-way Monday.com synchronization", "Webhook-based integrations", "Client-timezone publishing", "Payment-triggered reminders"] },
-  { short: "LMS", image: "/images/lms.png", title: "Learning management system and real estate website",
-    description: "Built an LMS with course management and enrollment workflows, alongside a real estate platform with property listings, search, and enquiry functionality.",
+  { short: "LMS", image: "/images/lms.png", title: "Learning management system",
+    description: "Built a learning platform with course management and enrollment workflows.",
+    stack: s("React.js, Node.js, Express.js, MongoDB"), features: [] },
+  { short: "Real estate", title: "Real estate website",
+    description: "Built a real estate platform with property listings, search and enquiry features.",
     stack: s("React.js, Node.js, Express.js, MongoDB"), features: [] },
 ];
