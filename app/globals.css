@@ -2,20 +2,21 @@
 @custom-variant dark (&:where(.dark, .dark *));
 @theme {
   --color-surface: #ffffff;
-  --color-paper: #fafaf8; --color-ink: #171717; --color-muted: #66665f;
-  --color-line: #e6e6e1; --color-accent: #2f4f9e;
+  --color-paper: #fdf7f9; --color-ink: #1e1729; --color-muted: #5f586b;
+  --color-line: #eadff0; --color-accent: #7c4db3;
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
 }
 html { scroll-behavior: smooth; color-scheme: light; }
 html.dark {
   color-scheme: dark;
-  --color-paper: #101214; --color-ink: #ecedee; --color-muted: #a2a7ad;
-  --color-line: #2a2e33; --color-surface: #181b1f; --color-accent: #93aeff;
+  --color-paper: #15111d; --color-ink: #f1ecf8; --color-muted: #b0a7bf;
+  --color-line: #332b42; --color-surface: #1f1a2a; --color-accent: #c3a1f0;
 }
-body { background: var(--color-paper); color: var(--color-ink); }
+body { background: radial-gradient(60rem 40rem at 100% 0, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent), radial-gradient(50rem 40rem at 0 60%, color-mix(in srgb, #ec7fb0 10%, transparent), transparent), var(--color-paper); color: var(--color-ink); }
 section[id] { scroll-margin-top: 5rem; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 @utility wrap { width: min(100% - 2.5rem, 1100px); margin-inline: auto; }
-@utility btn { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--color-ink); border-radius: 6px; padding: .7rem 1.15rem; font-size: .9rem; font-weight: 500; transition: background-color .2s, color .2s; }
+@utility btn { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--color-ink); border-radius: 999px; padding: .7rem 1.15rem; font-size: .9rem; font-weight: 500; transition: background-color .2s, color .2s; }
 @utility link { text-underline-offset: 4px; &:hover { text-decoration: underline; color: var(--color-accent); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+section[id]:not(#home) h2::after { content: ""; display: block; width: 3rem; height: 4px; margin-top: .75rem; border-radius: 99px; background: linear-gradient(90deg, var(--color-accent), #ec7fb0); }
