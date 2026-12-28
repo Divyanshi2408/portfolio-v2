@@ -9,7 +9,7 @@ export const Projects = () => (
       {other.map((p) => (
         <li key={p.title} className="grid gap-2 py-6 md:grid-cols-[1fr_1.5fr] md:gap-10">
           <h4 className="font-semibold">{p.live ? <a className="link" href={p.live} target="_blank" rel="noreferrer">{p.title}</a> : p.title}</h4>
-          <div><p className="leading-7 text-muted">{p.description}</p><p className="mt-2 text-sm text-accent">{p.stack.join(", ")}</p></div>
+          <div><p className="leading-7 text-muted">{p.description}</p><p className="mt-2 text-sm text-accent">{p.stack.join(", ")}</p>{p.role && <p className="mt-2 text-sm">{p.role}</p>}{p.note && <p className="mt-1 text-sm text-muted">{p.note}</p>}{p.live && <a className="link mt-2 inline-block text-sm font-medium" href={p.live} target="_blank" rel="noreferrer">Visit live site</a>}</div>
         </li>
       ))}
     </ul>
